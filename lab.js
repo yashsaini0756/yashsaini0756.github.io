@@ -67,6 +67,7 @@ class DeviceStore {
       steps: ["Receive event", "Validate state", "Update store", "Emit state", "Render UI"]
     }
   };
+  Object.assign(examples, window.CODE_EXAMPLES || {});
   const $ = s => document.querySelector(s);
   const tabs = [...document.querySelectorAll("[data-mode]")];
   let mode = "agent", timer = null, step = 0;
@@ -78,7 +79,7 @@ class DeviceStore {
   }
   function highlight(source) {
     code.replaceChildren();
-    const tokens = source.split(/("[^"\n]*"|\b(?:async|await|function|const|let|for|if|return|throw|new|class|val|fun|private|data|true|false)\b|\b\d+\b)/g);
+    const tokens = source.split(/("[^"\n]*"|\b(?:async|await|function|const|let|for|if|return|throw|new|class|val|fun|private|data|true|false|import|from|def|in|int|auto|public|static|void|using|namespace|include|struct)\b|\b\d+\b)/g);
     tokens.forEach((token, index) => {
       if (!token) return;
       const span = document.createElement("span");
@@ -91,6 +92,9 @@ class DeviceStore {
     const example = examples[mode];
     $("#code-file").textContent = example.file;
     highlight(example.code);
+    const sourceLink = $("#source-link");
+    sourceLink.hidden = !example.source;
+    if (example.source) { sourceLink.href = example.source; sourceLink.download = example.file; }
     list.replaceChildren(...example.steps.map((name, i) => {
       const li = document.createElement("li");
       const num = document.createElement("span"); num.textContent = String(i+1).padStart(2,"0");

@@ -74,25 +74,41 @@
 
   const form = $("#contact-form");
   const status = $(".form-status");
+  const fallback = $(".email-fallback");
+  const updateFallback = () => {
+    const data = new FormData(form);
+    const subject = "Portfolio contact from " + (data.get("name") || "visitor");
+    const body = (data.get("message") || "") + "\n\nFrom: " + (data.get("email") || "");
+    fallback.href = "mailto:yashsaini0756@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+  };
+  form.addEventListener("input", updateFallback);
+  updateFallback();
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!form.reportValidity()) return;
     const submit = form.querySelector("button[type=submit]");
     submit.disabled = true;
     status.textContent = "Sending…";
+    fallback.hidden = true;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-        signal: AbortSignal.timeout(20000)
+        method: "POST", headers: { Accept: "application/json" },
+        body: new FormData(form), signal: controller.signal
       });
       const result = await response.json();
-      if (!response.ok || !result.success) throw new Error("Message could not be sent");
+      if (!response.ok || !result.success) throw new Error("Submission rejected");
       form.reset();
+      updateFallback();
       status.textContent = "Message sent. Thank you!";
     } catch {
-      status.textContent = "Message could not be sent. Please try again or email me directly.";
-    } finally { submit.disabled = false; }
+      updateFallback();
+      status.textContent = "We could not confirm delivery. Your message is still here. Try again or email directly.";
+      fallback.hidden = false;
+    } finally {
+      clearTimeout(timeout);
+      submit.disabled = false;
+    }
   });
 })();

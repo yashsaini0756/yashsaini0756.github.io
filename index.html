@@ -14,7 +14,10 @@
   <link rel="stylesheet" href="lab.css">
   <script src="app.js" defer></script>
   <script src="reactor.js" defer></script>
+  <script src="examples.js" defer></script>
   <script src="lab.js" defer></script>
+  <link rel="stylesheet" href="welcome.css">
+  <script src="welcome.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -94,12 +97,15 @@
             <button type="button" data-mode="agent" aria-pressed="true">AI agent</button>
             <button type="button" data-mode="web" aria-pressed="false">Web UI</button>
             <button type="button" data-mode="android" aria-pressed="false">Android</button>
+            <button type="button" data-mode="cpp" aria-pressed="false">C++</button>
+            <button type="button" data-mode="java" aria-pressed="false">Java</button>
+            <button type="button" data-mode="python" aria-pressed="false">Python</button>
           </div>
           <span class="lab-indicator"><i class="signal"></i> LAB / ONLINE</span>
         </div>
         <div class="lab-grid">
           <div class="editor">
-            <div class="editor-bar"><span id="code-file">agent.js</span><button type="button" id="copy-code">Copy code</button></div>
+            <div class="editor-bar"><span id="code-file">agent.js</span><span class="editor-actions"><a id="source-link" hidden>Source ↗</a><button type="button" id="copy-code">Copy code</button></span></div>
             <pre tabindex="0"><code id="code-view"></code></pre>
           </div>
           <div class="flow">
@@ -149,8 +155,8 @@
           <a class="email" href="mailto:yashsaini0756@gmail.com">yashsaini0756@gmail.com ↗</a>
           <button class="copy-link" type="button">Copy portfolio link</button>
         </div>
-        <form id="contact-form">
-          <input type="hidden" name="access_key" value="d3a2b536-1fdb-4699-ae5b-aacdf32367ef">
+        <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="d3a2b536-fdbe-4699-ae5b-aacdf32367ef">
           <input type="hidden" name="subject" value="New message from Yash Saini portfolio">
           <input class="honeypot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
           <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
@@ -158,12 +164,35 @@
           <label>Message<textarea name="message" required maxlength="4000" rows="4"></textarea></label>
           <button class="primary" type="submit">Send message ↗</button>
           <p class="form-status" role="status" aria-live="polite"></p>
+          <a class="email-fallback" hidden>Email me directly ↗</a>
         </form>
       </div>
     </section>
   </main>
   <dialog id="project-dialog"><div class="dialog-inner"><button class="close-dialog" aria-label="Close project details">×</button><p class="kicker">PROJECT DETAILS</p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="tags" id="dialog-tags"></div></div></dialog>
-  <footer class="wrap"><span>© <span id="year"></span> Yash Saini</span><a href="#home">Back to top ↑</a></footer>
+<dialog id="welcome-gate" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+  <div class="gate-shell">
+    <div class="gate-top"><span class="gate-brand"><img src="assets/mark.svg" alt="" width="32" height="32"> YS / STUDIO</span><button id="gate-close" type="button" aria-label="Close welcome">×</button></div>
+    <div class="gate-content">
+      <div class="gate-copy">
+        <p class="gate-label"><span></span> PORTFOLIO ACCESS / 01</p>
+        <h2 id="welcome-title">Welcome to<br><em>Yash's workspace.</em></h2>
+        <p id="welcome-description">Explore the engineering, AI agents and digital experiences behind my work.</p>
+        <div class="gate-actions">
+          <button id="gate-explore" class="primary" type="button">Explore workspace <span aria-hidden="true">↗</span></button>
+          <button id="gate-contact" class="secondary" type="button">Contact me</button>
+        </div>
+      </div>
+      <div class="gate-art" aria-hidden="true">
+        <div class="gate-orbit orbit-a"></div><div class="gate-orbit orbit-b"></div><div class="gate-orbit orbit-c"></div>
+        <div class="gate-core"><span>YS</span></div>
+        <span class="gate-art-label">SPATIAL SYSTEM / 3D</span>
+      </div>
+    </div>
+    <div class="gate-bottom"><span>WEB / AI / ANDROID</span><span>JAIPUR, INDIA</span></div>
+  </div>
+</dialog>
+
+  <footer class="wrap"><span>© <span id="year"></span> Yash Saini</span><button type="button" id="reopen-gate" class="secondary">Welcome screen</button><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
-
