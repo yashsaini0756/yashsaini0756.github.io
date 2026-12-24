@@ -1,56 +1,115 @@
-#welcome-gate {padding:0;border:1px solid #67794c;border-radius:18px;width:min(900px,calc(100% - 32px));max-width:none;max-height:calc(100dvh - 32px);color:#edf1e9;background:#111810;overflow:auto;box-shadow:0 32px 120px #000b}
-#welcome-gate::backdrop {background:#080d0bd9;backdrop-filter:blur(9px)}
-#welcome-gate[open] {animation:gate-in .32s cubic-bezier(.2,.8,.2,1) both}
-.gate-shell {position:relative;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#344722 0,transparent 43%),linear-gradient(135deg,#151e15,#0c120e 72%)}
-.gate-shell::before {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#c1ed8410 1px,transparent 1px),linear-gradient(90deg,#c1ed8410 1px,transparent 1px);background-size:25px 25px;mask-image:linear-gradient(90deg,transparent,#000)}
-.gate-top,.gate-bottom,.gate-content {position:relative}
-.gate-top,.gate-bottom {display:flex;align-items:center;justify-content:space-between;padding:16px 23px;font:600 11px/1.4 var(--mono);letter-spacing:.13em;color:#b6c5a9}
-.gate-top {border-bottom:1px solid #38452e}
-.gate-brand {display:flex;align-items:center;gap:10px;color:#d8f5a0}
-#gate-close {width:44px;height:44px;display:grid;place-items:center;border:1px solid #4c5e40;border-radius:50%;background:#1b2618;color:#e4f2d5;font-size:27px;cursor:pointer}
-.gate-content {display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:12px;padding:clamp(22px,4vw,48px)}
-.gate-label,.gate-art-label {font:600 11px/1.5 var(--mono);letter-spacing:.14em;color:#c6f479}
-.gate-label {display:flex;align-items:center;gap:8px}
-.gate-label span {width:8px;height:8px;border-radius:50%;background:#c6ff50;box-shadow:0 0 12px #baff55}
-.gate-copy h2 {font-size:clamp(36px,5.4vw,70px);line-height:1.02;letter-spacing:-.065em;margin:17px 0;color:#f1f5e9}
-.gate-copy h2 em {font-style:normal;color:#d0ff53}
-.gate-copy > p:not(.gate-label) {font-size:16px;line-height:1.6;color:#b7c5b0;max-width:40ch}
-.gate-actions {display:flex;gap:10px;flex-wrap:wrap;margin-top:23px}
-.gate-actions button,#gate-close {min-height:44px}
-.gate-art {height:clamp(200px,30vw,310px);position:relative;display:grid;place-items:center;perspective:700px;isolation:isolate}
-.gate-art::before {content:"";position:absolute;width:90%;aspect-ratio:1;border:1px dashed #91ae5c66;border-radius:50%;box-shadow:0 0 40px #a8e94516}
-.gate-orbit {position:absolute;width:78%;aspect-ratio:1;border:3px solid #a0c168;border-radius:50%;box-shadow:inset 0 0 9px #b8ef6844,0 0 10px #b8ef6833;transform-style:preserve-3d}
-.orbit-a {animation:orbit-a 12s linear infinite}
-.orbit-b {width:65%;border-color:#d0ff53;animation:orbit-b 9s linear infinite}
-.orbit-c {width:91%;border:1px solid #719749;animation:orbit-c 16s linear infinite}
-.gate-core {width:32%;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 32% 24%,#efffb4,#b5ef36 43%,#507b1e 75%,#263b14);box-shadow:0 0 34px #a7e63555,inset 0 0 12px #f3ffba88;color:#1c300c;font:700 clamp(22px,4vw,42px)/1 var(--mono);letter-spacing:-.1em}
-.gate-art-label {position:absolute;bottom:0;color:#a7bb91;font-size:9px}
-.gate-bottom {border-top:1px solid #38452e;font-size:10px}
-@keyframes gate-in {from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes orbit-a {from{transform:rotateX(62deg) rotateZ(0)}to{transform:rotateX(62deg) rotateZ(360deg)}}
-@keyframes orbit-b {from{transform:rotateY(62deg) rotateZ(0)}to{transform:rotateY(62deg) rotateZ(-360deg)}}
-@keyframes orbit-c {from{transform:rotate(35deg) rotateX(72deg) rotateZ(0)}to{transform:rotate(35deg) rotateX(72deg) rotateZ(360deg)}}
-.ambient::after {content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 75% 15%,#a6eb3a13,transparent 45%);animation:ambient-pulse 12s ease-in-out infinite alternate;pointer-events:none}
-@keyframes ambient-pulse {to{opacity:.35;transform:translateY(12px)}}
+#welcome-gate {
+  position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;
+  max-width:none;max-height:none;padding:0;border:0;border-radius:0;
+  background:#0a100d;color:#edf1e9;overflow:auto;box-shadow:none;
+}
+#welcome-gate::backdrop {background:#0a100d}
+.gate-shell {
+  min-height:100%;display:flex;flex-direction:column;position:relative;isolation:isolate;
+  background:radial-gradient(ellipse at 76% 38%,#263b24 0,transparent 42%),
+    linear-gradient(125deg,#111911,#0a100d 58%,#101b13);
+}
+.gate-shell::before {
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(#b9dc8d0c 1px,transparent 1px),linear-gradient(90deg,#b9dc8d0c 1px,transparent 1px);
+  background-size:36px 36px;mask-image:linear-gradient(90deg,transparent 5%,#000 65%);
+}
+.gate-header,.gate-footer,.gate-main {width:min(1500px,100%);margin-inline:auto}
+.gate-header {
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:clamp(16px,2.8vw,38px) clamp(22px,5.5vw,88px);
+  border-bottom:1px solid #3b4935;
+}
+.gate-brand {display:flex;align-items:center;gap:12px;font:700 15px/1.2 var(--mono);letter-spacing:.05em}
+.gate-brand small {display:block;color:#a7b69a;font-size:9px;letter-spacing:.16em;margin-top:4px}
+#gate-close,#gate-motion {
+  min-height:44px;cursor:pointer;background:#182419;border:1px solid #485c3e;
+  color:#d9e6ce;border-radius:4px;font:600 12px var(--mono);
+}
+#gate-close {padding:0 16px}
+#gate-close span {color:#d0ff53;margin-left:6px}
+.gate-main {
+  flex:1;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  align-items:center;gap:clamp(20px,3vw,48px);
+  padding:clamp(24px,4vw,64px) clamp(22px,5.5vw,88px);
+}
+.gate-copy {position:relative;z-index:1;animation:copy-in .55s ease-out both}
+.gate-label,.visual-top,.visual-bottom,.gate-footer span {
+  font:600 11px/1.5 var(--mono);letter-spacing:.13em;
+}
+.gate-label {color:#c7f36b;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gate-label span,.visual-top i {width:8px;height:8px;border-radius:50%;background:#d0ff53;box-shadow:0 0 14px #c2ff50}
+.gate-label b {color:#a7b69a;font-weight:500}
+.gate-copy h2 {
+  font-size:clamp(80px,13vw,210px);line-height:.82;letter-spacing:-.09em;
+  margin:clamp(22px,3vw,48px) 0 24px;color:#f1f4eb;font-weight:700;
+}
+.gate-copy h2 em {color:#d0ff53;font-style:normal}
+.gate-role {font-size:clamp(18px,2.15vw,32px);line-height:1.25;font-weight:600;letter-spacing:-.045em;color:#ecf1e5}
+.gate-role span {color:#87ad54}
+#welcome-description {font-size:clamp(15px,1.3vw,19px);line-height:1.6;color:#b5c2ac;max-width:43ch;margin:14px 0}
+.gate-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.gate-actions button {min-height:48px;padding-inline:20px}
+.gate-visual {
+  position:relative;min-width:0;min-height:clamp(320px,47vw,670px);
+  border:1px solid #46563c;border-radius:12px;overflow:hidden;
+  background:radial-gradient(ellipse at center,#344e25 0,#19281a 40%,#111a12 75%);
+  box-shadow:inset 0 1px #a5c77a25,0 24px 80px #0005;
+}
+.gate-visual::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(#abc78813 1px,transparent 1px),linear-gradient(90deg,#abc78813 1px,transparent 1px);
+  background-size:22px 22px;
+}
+#signal-sculpture {position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.visual-top,.visual-bottom {
+  position:absolute;left:0;right:0;display:flex;justify-content:space-between;align-items:center;
+  color:#afc39c;padding:12px 16px;pointer-events:none;
+}
+.visual-top {top:0}.visual-bottom {bottom:0}
+.visual-top span:first-child {display:flex;align-items:center;gap:8px;color:#dcebd0}
+#gate-motion {pointer-events:auto;padding:0 10px;min-height:38px}
+.gate-footer {
+  display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #3b4935;
+  padding-inline:clamp(22px,5.5vw,88px);
+}
+.gate-footer div {padding:18px 14px 20px 0}
+.gate-footer span {display:block;color:#a8bb94;font-size:10px}
+.gate-footer strong {display:block;color:#e5ecdc;font-size:clamp(13px,1.2vw,18px);margin-top:4px}
+@keyframes copy-in {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 :focus-visible {outline:2px solid #d0ff53;outline-offset:3px}
-.lab-tabs button,.reactor-controls button,.editor-bar button,.flow-head button {min-height:44px}
-.email-fallback {display:inline-block;color:#d0ff53;text-decoration:underline;margin-top:8px}
-.email-fallback[hidden] {display:none}
-@media(max-width:650px) {
- .gate-content {grid-template-columns:1fr;padding:20px;gap:4px}
- .gate-art {height:155px;grid-row:1}
- .gate-art::before {width:150px}
- .gate-orbit {width:125px}.orbit-b{width:100px}.orbit-c{width:145px}
- .gate-core {width:50px}
- .gate-art-label {display:none}
- .gate-copy h2 {font-size:clamp(34px,9vw,52px);margin:10px 0}
- .gate-top,.gate-bottom {padding:10px 16px}
-}
-@media(prefers-reduced-motion:reduce) {
- #welcome-gate[open],.gate-orbit,.ambient::after {animation:none}
- .orbit-a {transform:rotateX(62deg)}.orbit-b {transform:rotateY(62deg)}.orbit-c {transform:rotate(35deg) rotateX(72deg)}
-}
 .editor-actions {display:flex;align-items:center;gap:10px}
 .editor-actions a {color:#d0ff53;font:600 11px var(--mono)}
-.editor-actions a[hidden] {display:none}
+.editor-actions a[hidden],.email-fallback[hidden] {display:none}
+.email-fallback {display:inline-block;color:#d0ff53;text-decoration:underline;margin-top:8px}
 footer.wrap {gap:12px;flex-wrap:wrap}
+.resume-facts {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:18px}
+.resume-facts article {padding:22px}
+.resume-facts h3 {margin:6px 0}
+.resume-facts p:not(.kicker) {color:var(--muted)}
+@media(max-width:780px) {
+  .gate-main {grid-template-columns:1fr;padding-block:22px;gap:20px}
+  .gate-copy h2 {font-size:clamp(68px,17vw,130px);margin:16px 0}
+  .gate-visual {min-height:clamp(220px,62vw,400px);grid-row:1}
+  .gate-footer {grid-template-columns:repeat(2,1fr)}
+  .gate-footer div {padding-block:10px}
+  .resume-facts {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce) {
+  .gate-copy {animation:none}
+}
+
+/* Keep the desktop briefing within the visible viewport. */
+body:has(#welcome-gate[open]) {overflow:hidden}
+@media(min-width:781px) {
+  .gate-header {padding-block:clamp(12px,2dvh,26px)}
+  .gate-main {padding-block:clamp(14px,2.5dvh,36px)}
+  .gate-visual {min-height:clamp(260px,56dvh,610px)}
+  .gate-copy h2 {font-size:clamp(72px,min(12vw,19dvh),190px);margin:clamp(15px,2dvh,32px) 0 18px}
+  .gate-footer div {padding-block:12px}
+}
+@media(min-width:781px) and (max-height:520px) {
+  .gate-visual {min-height:220px}
+  .gate-copy h2 {font-size:64px}
+  .gate-main {padding-block:12px}
+}
