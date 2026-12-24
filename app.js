@@ -50,18 +50,6 @@
   $(".close-dialog").addEventListener("click", () => dialog.close());
   dialog.addEventListener("click", (e) => { if (e.target === dialog) dialog.close(); });
 
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const art = $(".orbital-art img");
-  const card = $(".orbital-card");
-  if (!reduced.matches && matchMedia("(pointer: fine)").matches) {
-    card.addEventListener("pointermove", (e) => {
-      const r = card.getBoundingClientRect();
-      const x = (e.clientX - r.left - r.width / 2) / r.width * 13;
-      const y = (e.clientY - r.top - r.height / 2) / r.height * 13;
-      art.style.transform = `translate(${x}px,${y}px)`;
-    });
-    card.addEventListener("pointerleave", () => { art.style.transform = ""; });
-  }
   if ("IntersectionObserver" in window) {
     const links = [...nav.querySelectorAll("a")];
     const observer = new IntersectionObserver((entries) => {

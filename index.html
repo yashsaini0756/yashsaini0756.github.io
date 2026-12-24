@@ -11,7 +11,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="lab.css">
   <script src="app.js" defer></script>
+  <script src="reactor.js" defer></script>
+  <script src="lab.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -21,7 +24,7 @@
       <a class="brand" href="#home" aria-label="Yash Saini home"><img src="assets/mark.svg" width="40" height="40" alt=""><span>Yash Saini<small>DEVELOPER</small></span></a>
       <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span>☰</span></button>
       <nav id="navigation" aria-label="Main navigation">
-        <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+        <a href="#about">About</a><a href="#lab">Code lab</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
       </nav>
       <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
     </div>
@@ -29,20 +32,28 @@
   <main id="main">
     <section class="hero wrap" id="home">
       <div class="hero-copy">
-        <div class="eyebrow"><span class="live-dot"></span> Available for projects</div>
+        <div class="eyebrow"><span class="live-dot"></span> ENGINEERING PORTFOLIO</div>
         <h1>Yash <span>Saini.</span></h1>
-        <p class="hero-title">Web developer &amp; AI builder</p>
-        <p class="lead">I create responsive websites, intelligent agents and Android experiences that solve real business problems.</p>
+        <p class="hero-title">Web systems · AI agents · Android</p>
+        <p class="lead">I build interfaces, intelligent agents and mobile tools. Explore the systems, code and projects behind my work.</p>
         <div class="actions">
           <a class="primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
-          <a class="secondary" href="resume.html">View résumé <span aria-hidden="true">↗</span></a>
+          <a class="secondary" href="#lab">Open code lab <span aria-hidden="true">↗</span></a>
         </div>
         <div class="hero-meta"><span><i>⌖</i> Jaipur, India</span><span><i>◈</i> Web · AI · Android</span></div>
       </div>
-      <div class="orbital-card" aria-label="Yash Saini portfolio artwork">
-        <div class="panel-top"><span><i class="signal"></i> PORTFOLIO / 2026</span><span>◉</span></div>
-        <div class="orbital-art"><img src="assets/orbit.svg" alt="Glowing YS sphere with orbital rings" width="560" height="480"></div>
-        <div class="panel-bottom"><span>YS / CREATIVE SYSTEMS</span><span>JAIPUR · IN</span></div>
+      <div class="reactor-panel">
+        <div class="reactor-header"><span><i class="signal"></i> GYROSCOPE / 01</span><span>3D SIMULATION</span></div>
+        <div class="reactor-stage">
+          <canvas id="reactor" tabindex="0" aria-label="Interactive 3D mechanical gyroscope. Drag or use arrow keys to rotate."></canvas>
+          <div class="hud hud-tl" aria-hidden="true">AXIS / XYZ<br>OPTICAL VIEW</div>
+          <div class="hud hud-br" aria-hidden="true">FIG. 01</div>
+        </div>
+        <div class="reactor-controls">
+          <span id="reactor-readout" aria-live="off">ROTATION / ACTIVE</span>
+          <button id="rotation-toggle" type="button" aria-pressed="true">Pause</button>
+          <button id="mesh-toggle" type="button" aria-pressed="false">Wireframe</button>
+        </div>
       </div>
     </section>
     <div class="wrap metrics" aria-label="Portfolio highlights">
@@ -74,8 +85,33 @@
         <article class="surface skill"><div class="skill-icon pink">◈</div><h3>Creative design</h3><p>Visual design for clear, usable experiences.</p><div class="tags"><span>UI/UX</span><span>Branding</span><span>Content</span></div></article>
       </div>
     </section>
+    <section class="section wrap" id="lab">
+      <div class="section-head"><div><p class="kicker">03 / INTERACTIVE LAB</p><h2>Inside the code</h2></div><span class="section-line"></span></div>
+      <p class="lab-intro">Explore small, illustrative implementations and run their simulated workflows.</p>
+      <div class="lab-console">
+        <div class="lab-toolbar">
+          <div class="lab-tabs" role="group" aria-label="Code example">
+            <button type="button" data-mode="agent" aria-pressed="true">AI agent</button>
+            <button type="button" data-mode="web" aria-pressed="false">Web UI</button>
+            <button type="button" data-mode="android" aria-pressed="false">Android</button>
+          </div>
+          <span class="lab-indicator"><i class="signal"></i> LAB / ONLINE</span>
+        </div>
+        <div class="lab-grid">
+          <div class="editor">
+            <div class="editor-bar"><span id="code-file">agent.js</span><button type="button" id="copy-code">Copy code</button></div>
+            <pre tabindex="0"><code id="code-view"></code></pre>
+          </div>
+          <div class="flow">
+            <div class="flow-head"><span>EXECUTION FLOW</span><button type="button" id="run-flow">▶ Run</button></div>
+            <ol id="flow-steps"></ol>
+            <p id="flow-status" role="status" aria-live="polite">Ready to simulate.</p>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="section wrap" id="projects">
-      <div class="section-head"><div><p class="kicker">03 / SELECTED WORK</p><h2>Project archive</h2></div><span class="section-line"></span></div>
+      <div class="section-head"><div><p class="kicker">04 / SELECTED WORK</p><h2>Project archive</h2></div><span class="section-line"></span></div>
       <div class="filters" aria-label="Filter projects">
         <button class="selected" data-filter="all" aria-pressed="true">All work</button>
         <button data-filter="android" aria-pressed="false">Android</button>
@@ -102,14 +138,14 @@
       </div>
     </section>
     <section class="section wrap" id="experience">
-      <div class="section-head"><div><p class="kicker">04 / EXPERIENCE</p><h2>Work history</h2></div><span class="section-line"></span></div>
+      <div class="section-head"><div><p class="kicker">05 / EXPERIENCE</p><h2>Work history</h2></div><span class="section-line"></span></div>
       <article class="surface experience"><div class="timeline-dot"></div><div><p class="kicker">1+ YEAR / PRESENT</p><h3>Web Developer / AI Agents Intern</h3><p class="company">hiimx.com</p></div>
         <ul><li>Build responsive websites for business clients.</li><li>Designed and integrated AI agents on 3–4 live websites.</li><li>Support product listings, research and content design.</li></ul>
       </article>
     </section>
     <section class="section wrap" id="contact">
       <div class="contact-panel">
-        <div><p class="kicker">05 / CONTACT</p><h2>Let's build something.</h2><p>Have a website or AI agent in mind? Send a message to discuss your project.</p>
+        <div><p class="kicker">06 / CONTACT</p><h2>Let's build something.</h2><p>Have a website or AI agent in mind? Send a message to discuss your project.</p>
           <a class="email" href="mailto:yashsaini0756@gmail.com">yashsaini0756@gmail.com ↗</a>
           <button class="copy-link" type="button">Copy portfolio link</button>
         </div>
@@ -130,3 +166,4 @@
   <footer class="wrap"><span>© <span id="year"></span> Yash Saini</span><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
+
