@@ -1,295 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Yash Saini | Web Developer & AI Agents Builder, Jaipur</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Yash Saini builds responsive websites and AI agents for businesses. Based in Jaipur, India. 1+ year experience at hiimx.com.">
-<meta name="theme-color" content="#f6f7fb">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230f172a'/><text x='50' y='67' font-size='52' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23fff'>YS</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#f6f7fb;--cd:#fff;--ink:#0f172a;--mu:#5b6478;--ln:#e4e7ef;--ac:#2347f5;--ac2:#e8f0ff;--pk:#ff4d8d;--ok:#12a36e;
---hd:"Fraunces",Georgia,"Times New Roman",serif;--bd:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--bd);overflow-x:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
-img,svg{max-width:100%}a{color:inherit}
-.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
-section{padding:clamp(3rem,8vw,5.5rem) 0}
-h1,h2,h3{font-family:var(--hd);font-weight:700;line-height:1.08;letter-spacing:-.02em;overflow-wrap:anywhere}
-h2{font-size:clamp(1.9rem,5vw,2.7rem);margin-bottom:.5rem}
-.sub{color:var(--mu);max-width:58ch;margin-bottom:2rem}
-:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:.85rem 1.5rem;border-radius:12px;border:1.5px solid var(--ink);background:var(--ink);color:#fff;font:700 .95rem var(--bd);text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,23,42,.22)}
-.btn.o{background:transparent;color:var(--ink);border-color:var(--ln);background:#fff}
-.btn.o:hover{border-color:var(--ink);box-shadow:none}
-.btn.b{background:var(--ac);border-color:var(--ac)}
-#pg{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:60}
-header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top);background:rgba(246,247,251,.86);backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
-nav{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
-.logo{display:flex;align-items:center;gap:.6rem;font:700 1.05rem var(--bd);text-decoration:none}
-.logo i{width:34px;height:34px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font:700 .85rem var(--bd);font-style:normal}
-nav ul{display:flex;gap:.3rem;list-style:none;margin-left:auto}
-nav ul a{display:block;padding:.5rem .9rem;border-radius:10px;text-decoration:none;color:var(--mu);font-weight:600;font-size:.92rem;transition:.2s}
-nav ul a:hover,nav ul a.on{background:#fff;color:var(--ink)}
-.hire{padding:.6rem 1.1rem;font-size:.9rem}
-#mb{display:none;background:#fff;border:1px solid var(--ln);width:44px;height:44px;border-radius:12px;font-size:1.25rem;cursor:pointer;color:var(--ink)}
-/* hero */
-#home{padding-top:calc(68px + clamp(2.5rem,7vw,5rem));position:relative}
-#home::before{content:"";position:absolute;inset:0 0 auto 0;height:640px;z-index:-1;background:radial-gradient(600px 320px at 85% 10%,rgba(35,71,245,.13),transparent 70%),radial-gradient(520px 300px at 8% 0,rgba(255,77,141,.12),transparent 70%)}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.4rem .9rem;border:1px solid var(--ln);background:#fff;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:1.4rem}
-.pill i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(18,163,110,.5);animation:pl 2s infinite}
-@keyframes pl{70%{box-shadow:0 0 0 8px rgba(18,163,110,0)}100%{box-shadow:0 0 0 0 rgba(18,163,110,0)}}
-.hero h1{font-size:clamp(2.5rem,6.6vw,4.6rem)}
-.hero h1 em{font-style:italic;color:var(--ac)}
-.role{margin:1.1rem 0 .7rem;font:700 1.1rem var(--bd);color:var(--ink);min-height:1.7em}
-.role span{color:var(--ac)}.role i{display:inline-block;width:2px;height:1.05em;background:var(--ac);vertical-align:-.18em;margin-left:2px;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-.hero p.sub{margin-bottom:1.7rem}
-.cta{display:flex;flex-wrap:wrap;gap:.8rem}
-.con{background:var(--cd);border:1px solid var(--ln);border-radius:22px;box-shadow:0 30px 70px rgba(35,71,245,.14);overflow:hidden;position:relative}
-.con-h{display:flex;align-items:center;gap:.7rem;padding:.9rem 1.1rem;border-bottom:1px solid var(--ln)}
-.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--pk));display:grid;place-items:center;color:#fff;font-weight:800;font-size:.8rem}
-.con-h b{display:block;font-size:.92rem;line-height:1.2}.con-h small{color:var(--ok);font-weight:600;font-size:.78rem}
-.con-b{padding:1.1rem;display:flex;flex-direction:column;gap:.7rem;min-height:260px;background:#fbfcff}
-.m{max-width:86%;padding:.7rem 1rem;border-radius:16px;font-size:.92rem;line-height:1.5;overflow-wrap:anywhere}
-.m.u{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:4px}
-.m.a{align-self:flex-start;background:var(--ac2);color:var(--ink);border-bottom-left-radius:4px}
-.con-f{padding:.7rem 1.1rem;border-top:1px solid var(--ln);font-size:.78rem;color:var(--mu)}
-.chip{position:absolute;right:-6px;top:-14px;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;padding:.35rem .8rem;border-radius:999px;transform:rotate(3deg)}
-/* stats */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:3.2rem;background:#fff;border:1px solid var(--ln);border-radius:20px}
-.stats div{padding:1.3rem 1.4rem;border-right:1px solid var(--ln)}.stats div:last-child{border:0}
-.stats b{display:block;font:700 clamp(1.6rem,4vw,2.3rem) var(--hd);letter-spacing:-.02em}
-.stats span{color:var(--mu);font-size:.88rem}
-/* bento */
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem}
-.cd{background:var(--cd);border:1px solid var(--ln);border-radius:20px;padding:1.5rem;transition:transform .25s,box-shadow .25s}
-.cd:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(15,23,42,.08)}
-.cd h3{font-size:1.25rem;margin-bottom:.7rem}.cd p{color:var(--mu)}
-.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s6{grid-column:span 6}
-.dk{background:var(--ink);color:#fff;border-color:var(--ink)}.dk p{color:#aab3c7}
-.tags{display:flex;flex-wrap:wrap;gap:.45rem}
-.tags span{padding:.3rem .75rem;border-radius:999px;background:var(--bg);border:1px solid var(--ln);font-size:.84rem;font-weight:600}
-.dk .tags span{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.16)}
-.num{font:700 2.4rem var(--hd);color:var(--ac);line-height:1}
-/* experience */
-.xp{display:grid;grid-template-columns:230px 1fr;gap:2rem}
-.xp .when{color:var(--ac);font-weight:700}.xp .co{color:var(--mu);font-size:.95rem}
-.xp ul{list-style:none;display:grid;gap:.75rem}
-.xp li{padding-left:1.5rem;position:relative}
-.xp li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:3px;background:var(--ac)}
-/* projects */
-.pj{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
-.pc{background:#fff;border:1px solid var(--ln);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
-.pc:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,23,42,.1)}
-.ph{height:120px;display:flex;align-items:flex-end;justify-content:space-between;padding:1rem 1.3rem;color:#fff;position:relative;overflow:hidden}
-.ph::after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,.16)}
-.g1{background:linear-gradient(135deg,#2347f5,#7c5cff)}.g2{background:linear-gradient(135deg,#12a36e,#0f766e)}.g3{background:linear-gradient(135deg,#ff4d8d,#ff8a5c)}.g4{background:linear-gradient(135deg,#0f172a,#334155)}
-.ph b{font:700 1.4rem var(--hd);position:relative;z-index:1}
-.st{position:relative;z-index:1;font-size:.75rem;font-weight:700;padding:.25rem .7rem;border-radius:999px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.4)}
-.pb{padding:1.3rem 1.4rem 1.5rem;display:flex;flex-direction:column;gap:1rem;flex:1}
-.pb p{color:var(--mu)}.pb .tags{margin-top:auto}
-/* share */
-.sh{display:grid;grid-template-columns:auto 1fr;gap:2.2rem;align-items:center;background:#fff;border:1px solid var(--ln);border-radius:24px;padding:clamp(1.3rem,4vw,2.4rem)}
-#qr{border:1px solid var(--ln);padding:12px;border-radius:16px;width:176px;height:176px;display:grid;place-items:center;font-size:.8rem;text-align:center;background:#fff}
-#qr img,#qr canvas{display:block;max-width:100%;height:auto}
-.sb{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
-.sb a,.sb button{padding:.6rem 1.1rem;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:600 .9rem var(--bd);text-decoration:none;cursor:pointer;transition:.2s}
-.sb a:hover,.sb button:hover{border-color:var(--ink);transform:translateY(-2px)}
-/* contact */
-.ct{display:grid;grid-template-columns:.85fr 1.15fr;gap:2.5rem}
-.ln{list-style:none;margin-top:1.4rem;border-top:1px solid var(--ln)}
-.ln li{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.85rem 0;border-bottom:1px solid var(--ln)}
-.ln span{color:var(--mu)}.ln a{text-decoration:none;font-weight:600;overflow-wrap:anywhere}.ln a:hover{color:var(--ac)}
-form{display:grid;gap:1rem;background:#fff;border:1px solid var(--ln);border-radius:22px;padding:clamp(1.2rem,4vw,2rem)}
-label{display:grid;gap:.4rem;font-size:.88rem;font-weight:600}
-input,textarea{width:100%;background:var(--bg);border:1.5px solid var(--ln);border-radius:12px;padding:.85rem 1rem;color:var(--ink);font:inherit;font-weight:400;font-size:1rem;transition:border-color .2s}
-input:focus,textarea:focus{outline:none;border-color:var(--ac);background:#fff}
-textarea{min-height:130px;resize:vertical}
-#fs{min-height:1.4em;font-size:.92rem;font-weight:600}#fs.ok{color:var(--ok)}#fs.er{color:#c62828}
-footer{border-top:1px solid var(--ln);padding:1.8rem 0;color:var(--mu);font-size:.9rem;text-align:center}
-.rv{opacity:0;transform:translateY(16px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-@media(max-width:860px){
- #mb{display:block}.hire{display:none}
- nav ul{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--ln);padding:0 .75rem;max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;margin:0}
- nav ul.open{max-height:380px;padding:.5rem .75rem 1rem}
- .hero,.ct,.xp,.pj,.sh{grid-template-columns:1fr}
- .sh{justify-items:center;text-align:center}.sb{justify-content:center}
- .stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--ln)}
- .s2,.s3,.s4{grid-column:span 6}
- .chip{right:8px}
-}
-@media(max-width:480px){.btn{width:100%}.m{max-width:92%}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090d19">
+  <meta name="description" content="Yash Saini is a Jaipur-based web developer building responsive websites, AI agents and Android experiences.">
+  <title>Yash Saini — Web, AI &amp; Android Developer</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-<div id="pg"></div>
-<header><div class="wrap"><nav>
-<a class="logo" href="#home"><i>YS</i>Yash Saini</a>
-<ul id="menu"><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li><li><a href="#share">Share</a></li></ul>
-<a class="btn hire" href="#contact">Hire me</a>
-<button id="mb" aria-label="Open menu" aria-expanded="false">&#9776;</button>
-</nav></div></header>
-
-<main>
-<section id="home"><div class="wrap">
-<div class="hero">
-<div>
-<div class="pill"><i></i>Open for website and AI agent projects</div>
-<h1>I build websites and <em>AI agents</em> that work for your business.</h1>
-<div class="role"><span id="ty"></span><i></i></div>
-<p class="sub">I&rsquo;m Yash, a developer from Jaipur. I design responsive websites and add AI agents that answer customers, take bookings and save your team time.</p>
-<div class="cta"><a class="btn b" href="#contact">Start a project</a><a class="btn o" href="Yash_Saini_Resume.pdf" download>Download resume</a></div>
-</div>
-<div class="con" aria-label="Sample AI agent conversation">
-<span class="chip">Sample chat</span>
-<div class="con-h"><div class="av">AI</div><div><b>Website assistant</b><small>Online now</small></div></div>
-<div class="con-b" id="cb"></div>
-<div class="con-f">Example of an agent I build. It replies in the customer&rsquo;s language.</div>
-</div>
-</div>
-<div class="stats rv">
-<div><b>1+ yr</b><span>Experience at hiimx.com</span></div>
-<div><b>3-4</b><span>Websites with live AI agents</span></div>
-<div><b>4</b><span>Projects built</span></div>
-<div><b>100%</b><span>Mobile-first layouts</span></div>
-</div>
-</div></section>
-
-<section id="about"><div class="wrap">
-<h2>About me</h2><p class="sub">A short introduction.</p>
-<div class="bento rv">
-<div class="cd s4"><h3>Developer who ships real work</h3>
-<p>I&rsquo;m Yash Saini, a Class 12 student based in Barkat Nagar, Jaipur. I build responsive websites and put AI agents on them, so a business can reply to customers at any hour. At hiimx.com I work on websites and agents, and help the office with product listing, research and content design. I also build Android apps in Kotlin with Gemini, voice and memory.</p></div>
-<div class="cd s2 dk"><h3>Contact</h3>
-<p>Barkat Nagar, Jaipur, Rajasthan<br><a href="mailto:yashsaini0756@gmail.com">yashsaini0756@gmail.com</a><br><a href="tel:+919772171731">+91 97721 71731</a></p></div>
-<div class="cd s3"><h3>Profiles</h3><div class="tags"><a href="https://github.com/yashsaini0756" target="_blank" rel="noopener" style="text-decoration:none"><span>GitHub</span></a><a href="https://www.linkedin.com/in/yash-saini-360517437" target="_blank" rel="noopener" style="text-decoration:none"><span>LinkedIn</span></a></div></div>
-<div class="cd s3"><h3>Education</h3><p>Class 12</p></div>
-</div></div></section>
-
-<section id="skills"><div class="wrap">
-<h2>Skills</h2><p class="sub">Tools I use to ship websites, agents and apps.</p>
-<div class="bento rv">
-<div class="cd s3"><h3>Web development</h3><div class="tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>PHP</span><span>Responsive design</span><span>UI/UX</span><span>API integration</span></div></div>
-<div class="cd s3 dk"><h3>AI agents</h3><div class="tags"><span>AI agents</span><span>LLM integration</span><span>Google Gemini</span><span>Voice assistants</span><span>Text-to-speech</span><span>Memory systems</span></div></div>
-<div class="cd s3"><h3>Android</h3><div class="tags"><span>Kotlin</span><span>NotificationListener</span><span>Offline mode</span></div></div>
-<div class="cd s3"><h3>Creative</h3><div class="tags"><span>Poster design</span><span>Photo editing</span><span>Branding</span><span>Content design</span></div></div>
-</div></div></section>
-
-<section id="experience"><div class="wrap">
-<h2>Experience</h2><p class="sub">Where I work today.</p>
-<div class="cd xp rv">
-<div><div class="when">1+ year &middot; Present</div><h3 style="margin:.4rem 0 .2rem;font-size:1.4rem">Web Developer / AI Agents Intern</h3><div class="co">hiimx.com</div></div>
-<ul>
-<li>Build responsive websites part time, with clean layouts that hold up on every screen size.</li>
-<li>Designed and added AI agents to 3-4 live business websites, including a live agent for Dermasheen Salon.</li>
-<li>Handle office work: product listing, research and development, and content design.</li>
-<li>Work out practical answers when a business hits a hard situation.</li>
-</ul></div>
-</div></section>
-
-<section id="projects"><div class="wrap">
-<h2>Projects</h2><p class="sub">Apps and live deployments I built.</p>
-<div class="pj rv">
-<article class="pc"><div class="ph g1"><b>AI Personal Assistant</b><span class="st">Live on my site</span></div><div class="pb"><p>An Android voice assistant that uses Gemini to answer, speaks replies with text-to-speech, controls other apps and remembers past chats. Works offline for basic tasks.</p><div class="tags"><span>Kotlin</span><span>Gemini</span><span>TTS</span><span>Memory</span></div></div></article>
-<article class="pc"><div class="ph g2"><b>WhatsApp Reply Genius</b><span class="st">Android app</span></div><div class="pb"><p>Reads incoming notifications and writes AI replies in Hinglish and funny styles, so you can answer chats faster.</p><div class="tags"><span>Kotlin</span><span>Gemini</span><span>NotificationListener</span></div></div></article>
-<article class="pc"><div class="ph g3"><b>Dermasheen Salon agent</b><span class="st">Live</span></div><div class="pb"><p>An AI agent running on the salon&rsquo;s website to talk with visitors.</p><div class="tags"><span>AI agent</span><span>Web</span></div></div></article>
-<article class="pc"><div class="ph g4"><b>PinkCityRetina</b><span class="st">Freelance</span></div><div class="pb"><p>Responsive fixes so the website works properly on phones, tablets and desktops.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div></div></article>
-</div></div></section>
-
-<section id="share"><div class="wrap">
-<div class="sh rv">
-<div id="qr">Loading QR code</div>
-<div>
-<h2>Share this portfolio</h2>
-<p class="sub" style="margin-bottom:0">Scan the code or send the link to someone who needs a website or an AI agent.</p>
-<div class="sb">
-<a id="sw" target="_blank" rel="noopener">WhatsApp</a><a id="sl" target="_blank" rel="noopener">LinkedIn</a><a id="sx" target="_blank" rel="noopener">X</a><a id="st" target="_blank" rel="noopener">Telegram</a>
-<button id="cp" type="button">Copy link</button><button id="ns" type="button" hidden>Share&hellip;</button>
-</div></div></div>
-</div></section>
-
-<section id="contact"><div class="wrap ct">
-<div>
-<h2>Let&rsquo;s talk</h2>
-<p class="sub" style="margin-bottom:0">Tell me what you want to build. I reply by email, usually within a day.</p>
-<ul class="ln">
-<li><span>Email</span><a href="mailto:yashsaini0756@gmail.com">yashsaini0756@gmail.com</a></li>
-<li><span>Phone</span><a href="tel:+919772171731">+91 97721 71731</a></li>
-<li><span>Based in</span><b>Jaipur, Rajasthan</b></li>
-</ul></div>
-<form id="f" class="rv" novalidate>
-<input type="hidden" name="access_key" value="d3a2b536-fdbe-4699-ae5b-aacdf32367ef">
-<input type="hidden" name="subject" value="New message from yashsaini0756.github.io">
-<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-<label>Your name<input name="name" required autocomplete="name"></label>
-<label>Your email<input name="email" type="email" required autocomplete="email"></label>
-<label>Message<textarea name="message" required></textarea></label>
-<button class="btn" type="submit" id="fb">Send message</button>
-<div id="fs" role="status" aria-live="polite"></div>
-</form>
-</div></section>
-</main>
-<footer><div class="wrap">&copy; <span id="yr"></span> Yash Saini &middot; Jaipur, India</div></footer>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script>
-(function(){
-var $=function(i){return document.getElementById(i)},URL_="https://yashsaini0756.github.io/";
-$("yr").textContent=new Date().getFullYear();
-var mb=$("mb"),mn=$("menu");
-mb.onclick=function(){var o=mn.classList.toggle("open");mb.setAttribute("aria-expanded",o)};
-mn.onclick=function(e){if(e.target.tagName==="A"){mn.classList.remove("open");mb.setAttribute("aria-expanded","false")}};
-addEventListener("scroll",function(){var d=document.documentElement;$("pg").style.transform="scaleX("+(d.scrollTop/((d.scrollHeight-d.clientHeight)||1))+")"},{passive:true});
-var links=[].slice.call(document.querySelectorAll("nav ul a"));
-if("IntersectionObserver"in window){
- var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)links.forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id)})})},{rootMargin:"-45% 0px -50% 0px"});
- document.querySelectorAll("section[id]").forEach(function(s){so.observe(s)});
- var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.1});
- document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
-}else document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
-var roles=["Web Developer","AI Agents Builder","Android (Kotlin) Developer"],ri=0,ci=0,del=false,ty=$("ty");
-(function tick(){var w=roles[ri];ty.textContent=w.slice(0,ci);
- if(!del&&ci===w.length){del=true;return setTimeout(tick,1400)}
- if(del&&ci===0){del=false;ri=(ri+1)%roles.length}
- ci+=del?-1:1;setTimeout(tick,del?40:80)})();
-var convo=[["u","Kal shaam ko slot mil sakta hai?"],["a","Haan! Kal shaam 5 baje ka slot khaali hai. Kya main book kar doon?"],["u","Ha kar do, naam Riya."],["a","Done, Riya! Kal 5 baje ka slot book ho gaya hai."]];
-var cb=$("cb");
-function play(i){
- if(i>=convo.length)return setTimeout(function(){cb.innerHTML="";play(0)},3500);
- var d=document.createElement("div");d.className="m "+convo[i][0];cb.appendChild(d);
- var t=convo[i][1],n=0;
- (function s(){d.textContent=t.slice(0,n);if(n++<t.length)setTimeout(s,convo[i][0]==="a"?28:45);else setTimeout(function(){play(i+1)},700)})();
-}
-if(matchMedia("(prefers-reduced-motion: reduce)").matches){convo.forEach(function(c){var d=document.createElement("div");d.className="m "+c[0];d.textContent=c[1];cb.appendChild(d)})}else play(0);
-var u=encodeURIComponent(URL_),tx=encodeURIComponent("Yash Saini - Web Developer & AI Agents Builder");
-$("sw").href="https://wa.me/?text="+tx+"%20"+u;
-$("sl").href="https://www.linkedin.com/sharing/share-offsite/?url="+u;
-$("sx").href="https://twitter.com/intent/tweet?text="+tx+"&url="+u;
-$("st").href="https://t.me/share/url?url="+u+"&text="+tx;
-$("cp").onclick=function(){var b=this;(navigator.clipboard?navigator.clipboard.writeText(URL_):Promise.reject()).then(function(){b.textContent="Link copied"},function(){prompt("Copy this link",URL_)});setTimeout(function(){b.textContent="Copy link"},2000)};
-if(navigator.share){var ns=$("ns");ns.hidden=false;ns.onclick=function(){navigator.share({title:"Yash Saini",text:"Web Developer & AI Agents Builder",url:URL_}).catch(function(){})}}
-try{$("qr").textContent="";new QRCode($("qr"),{text:URL_,width:152,height:152,colorDark:"#0f172a",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}catch(e){$("qr").textContent="yashsaini0756.github.io"}
-var f=$("f"),fs=$("fs"),fb=$("fb");
-f.addEventListener("submit",function(e){
- e.preventDefault();fs.className="";
- if(!f.name.value.trim()||!/^\S+@\S+\.\S+$/.test(f.email.value)||!f.message.value.trim()){fs.className="er";fs.textContent="Fill in your name, a valid email and a message.";return}
- fb.disabled=true;fb.textContent="Sending...";
- fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
- .then(function(r){return r.json()}).then(function(d){
-  if(d.success){fs.className="ok";fs.textContent="Message sent. I will reply by email soon.";f.reset()}
-  else{fs.className="er";fs.textContent="Message not sent: "+(d.message||"try again")+". You can also email me directly."}
- }).catch(function(){fs.className="er";fs.textContent="No connection. Check your internet or email me directly."})
- .then(function(){fb.disabled=false;fb.textContent="Send message"});
-});
-})();
-</script>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="ambient" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="nav-shell wrap">
+      <a class="brand" href="#home" aria-label="Yash Saini home"><img src="assets/mark.svg" width="40" height="40" alt=""><span>Yash Saini<small>DEVELOPER</small></span></a>
+      <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span>☰</span></button>
+      <nav id="navigation" aria-label="Main navigation">
+        <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a>
+      </nav>
+      <a class="nav-cta" href="#contact">Let's talk <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> Available for projects</div>
+        <h1>Yash <span>Saini.</span></h1>
+        <p class="hero-title">Web developer &amp; AI builder</p>
+        <p class="lead">I create responsive websites, intelligent agents and Android experiences that solve real business problems.</p>
+        <div class="actions">
+          <a class="primary" href="#projects">Explore projects <span aria-hidden="true">↗</span></a>
+          <a class="secondary" href="resume.html">View résumé <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta"><span><i>⌖</i> Jaipur, India</span><span><i>◈</i> Web · AI · Android</span></div>
+      </div>
+      <div class="orbital-card" aria-label="Yash Saini portfolio artwork">
+        <div class="panel-top"><span><i class="signal"></i> PORTFOLIO / 2026</span><span>◉</span></div>
+        <div class="orbital-art"><img src="assets/orbit.svg" alt="Glowing YS sphere with orbital rings" width="560" height="480"></div>
+        <div class="panel-bottom"><span>YS / CREATIVE SYSTEMS</span><span>JAIPUR · IN</span></div>
+      </div>
+    </section>
+    <div class="wrap metrics" aria-label="Portfolio highlights">
+      <div><strong>01<span>+</span></strong><small>Year of experience</small></div>
+      <div><strong>3–4</strong><small>Live AI agent websites</small></div>
+      <div><strong>04</strong><small>Featured projects</small></div>
+      <div><strong>Web / AI</strong><small>Core focus</small></div>
+    </div>
+    <section class="section wrap" id="about">
+      <div class="section-head"><div><p class="kicker">01 / PROFILE</p><h2>About me</h2></div><span class="section-line"></span></div>
+      <div class="about-grid">
+        <article class="surface about-main"><h3>Building practical digital products</h3>
+          <p>I'm Yash, a developer and Class 12 student based in Jaipur. I build responsive websites and AI agents that help businesses answer customers, manage bookings and work more efficiently.</p>
+          <p>At hiimx.com I work on web experiences, AI agents, research and content design. I also explore Android apps with voice, memory and Gemini integration.</p>
+        </article>
+        <aside class="surface profile-card"><p class="kicker">CONNECT</p><h3>Find me online</h3>
+          <a href="https://github.com/yashsaini0756" target="_blank" rel="noopener">GitHub <span>↗</span></a>
+          <a href="https://www.linkedin.com/in/yash-saini-360517437" target="_blank" rel="noopener">LinkedIn <span>↗</span></a>
+          <a href="mailto:yashsaini0756@gmail.com">Email <span>↗</span></a>
+        </aside>
+      </div>
+    </section>
+    <section class="section wrap" id="expertise">
+      <div class="section-head"><div><p class="kicker">02 / TOOLKIT</p><h2>Areas of expertise</h2></div><span class="section-line"></span></div>
+      <div class="expertise-grid">
+        <article class="surface skill"><div class="skill-icon cyan">⌘</div><h3>Web development</h3><p>Responsive interfaces and business websites.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span></div></article>
+        <article class="surface skill"><div class="skill-icon violet">✧</div><h3>AI agents</h3><p>Conversational experiences and integrations.</p><div class="tags"><span>Gemini</span><span>LLMs</span><span>Voice</span><span>Memory</span></div></article>
+        <article class="surface skill"><div class="skill-icon blue">▣</div><h3>Android</h3><p>Mobile assistants and practical automation.</p><div class="tags"><span>Kotlin</span><span>Android SDK</span><span>Offline mode</span></div></article>
+        <article class="surface skill"><div class="skill-icon pink">◈</div><h3>Creative design</h3><p>Visual design for clear, usable experiences.</p><div class="tags"><span>UI/UX</span><span>Branding</span><span>Content</span></div></article>
+      </div>
+    </section>
+    <section class="section wrap" id="projects">
+      <div class="section-head"><div><p class="kicker">03 / SELECTED WORK</p><h2>Project archive</h2></div><span class="section-line"></span></div>
+      <div class="filters" aria-label="Filter projects">
+        <button class="selected" data-filter="all" aria-pressed="true">All work</button>
+        <button data-filter="android" aria-pressed="false">Android</button>
+        <button data-filter="ai" aria-pressed="false">AI agents</button>
+        <button data-filter="web" aria-pressed="false">Web</button>
+      </div>
+      <div class="projects-grid">
+        <article class="project surface" data-categories="android ai">
+          <div class="project-art art-one"><span>01 / ANDROID</span><b>◉</b></div>
+          <div class="project-body"><h3>AI Personal Assistant</h3><p>Android voice assistant with Gemini, spoken replies, app controls and chat memory.</p><div class="tags"><span>Kotlin</span><span>Gemini</span><span>TTS</span></div><button class="detail" data-project="assistant">Project details ↗</button></div>
+        </article>
+        <article class="project surface" data-categories="android ai">
+          <div class="project-art art-two"><span>02 / ANDROID</span><b>▤</b></div>
+          <div class="project-body"><h3>WhatsApp Reply Genius</h3><p>Notification-based AI reply suggestions in Hinglish and playful styles.</p><div class="tags"><span>Kotlin</span><span>Gemini</span><span>Notifications</span></div><button class="detail" data-project="reply">Project details ↗</button></div>
+        </article>
+        <article class="project surface" data-categories="web ai">
+          <div class="project-art art-three"><span>03 / WEB AI</span><b>✧</b></div>
+          <div class="project-body"><h3>Dermasheen Salon agent</h3><p>A live website assistant that helps salon visitors start a conversation.</p><div class="tags"><span>AI agent</span><span>Web</span></div><button class="detail" data-project="salon">Project details ↗</button></div>
+        </article>
+        <article class="project surface" data-categories="web">
+          <div class="project-art art-four"><span>04 / WEB</span><b>⌁</b></div>
+          <div class="project-body"><h3>PinkCityRetina</h3><p>Freelance responsive fixes for consistent layouts across devices.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><button class="detail" data-project="retina">Project details ↗</button></div>
+        </article>
+      </div>
+    </section>
+    <section class="section wrap" id="experience">
+      <div class="section-head"><div><p class="kicker">04 / EXPERIENCE</p><h2>Work history</h2></div><span class="section-line"></span></div>
+      <article class="surface experience"><div class="timeline-dot"></div><div><p class="kicker">1+ YEAR / PRESENT</p><h3>Web Developer / AI Agents Intern</h3><p class="company">hiimx.com</p></div>
+        <ul><li>Build responsive websites for business clients.</li><li>Designed and integrated AI agents on 3–4 live websites.</li><li>Support product listings, research and content design.</li></ul>
+      </article>
+    </section>
+    <section class="section wrap" id="contact">
+      <div class="contact-panel">
+        <div><p class="kicker">05 / CONTACT</p><h2>Let's build something.</h2><p>Have a website or AI agent in mind? Send a message to discuss your project.</p>
+          <a class="email" href="mailto:yashsaini0756@gmail.com">yashsaini0756@gmail.com ↗</a>
+          <button class="copy-link" type="button">Copy portfolio link</button>
+        </div>
+        <form id="contact-form">
+          <input type="hidden" name="access_key" value="d3a2b536-1fdb-4699-ae5b-aacdf32367ef">
+          <input type="hidden" name="subject" value="New message from Yash Saini portfolio">
+          <input class="honeypot" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">
+          <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
+          <label>Email<input name="email" type="email" autocomplete="email" required maxlength="200"></label>
+          <label>Message<textarea name="message" required maxlength="4000" rows="4"></textarea></label>
+          <button class="primary" type="submit">Send message ↗</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+  <dialog id="project-dialog"><div class="dialog-inner"><button class="close-dialog" aria-label="Close project details">×</button><p class="kicker">PROJECT DETAILS</p><h2 id="dialog-title"></h2><p id="dialog-description"></p><div class="tags" id="dialog-tags"></div></div></dialog>
+  <footer class="wrap"><span>© <span id="year"></span> Yash Saini</span><a href="#home">Back to top ↑</a></footer>
 </body>
 </html>
